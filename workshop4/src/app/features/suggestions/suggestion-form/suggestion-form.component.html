@@ -1,0 +1,25 @@
+<h2>Ajouter une suggestion</h2>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+
+  <input formControlName="title" placeholder="Titre">
+  <div *ngIf="form.controls.title.invalid && form.controls.title.touched">
+    Titre invalide (majuscule + min 5 lettres)
+  </div>
+
+  <textarea formControlName="description" placeholder="Description"></textarea>
+  <div *ngIf="form.controls.description.invalid && form.controls.description.touched">
+    Description invalide (min 30 caractères)
+  </div>
+
+  <select formControlName="category">
+    <option value="">Choisir catégorie</option>
+    <option *ngFor="let c of categories">{{c}}</option>
+  </select>
+
+  <input formControlName="date" readonly>
+  <input formControlName="status" readonly>
+
+  <button type="submit" [disabled]="form.invalid">Soumettre</button>
+
+</form>

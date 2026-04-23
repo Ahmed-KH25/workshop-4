@@ -1,0 +1,13 @@
+<h2>Liste des suggestions</h2>
+
+<button routerLink="/add">Ajouter suggestion</button>
+
+<div *ngFor="let s of suggestions">
+  <h3>{{s.title}}</h3>
+  <p>{{s.description}}</p>
+  <p>{{s.category}}</p>
+  <p>{{s.date | date}}</p>
+  <p>{{s.status}}</p>
+  <p>👍 {{s.nbLikes}}</p>
+  <hr>
+</div>
